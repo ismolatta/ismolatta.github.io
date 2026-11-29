@@ -108,13 +108,20 @@
       subTabs.appendChild(sb);
       subBtns.push(sb);
 
-      const chips = el('div', 'plChips');
+      const chips = el('div', 'plCovers');
       chips.id = 'panel-' + cat.key + '-' + gi;
       chips.setAttribute('role', 'tabpanel');
       chips.setAttribute('aria-labelledby', sb.id);
-      g.items.forEach(([id, name]) => {
-        const chip = el('button', 'plChip', name);
+      g.items.forEach(([id, name, cover]) => {
+        // Cover + name; the button is pressed while its playlist is in the player
+        const chip = el('button', 'plCover');
         chip.type = 'button';
+        const art = el('img');
+        art.src = 'https://i.scdn.co/image/' + cover;
+        art.alt = '';
+        art.loading = 'lazy';
+        art.decoding = 'async';
+        chip.append(art, el('span', 'plCoverName', name));
         chip.setAttribute('aria-pressed', 'false');
         chip.title = (cat.key === 'mixes' ? name : g.title + ' · ' + name) + ' — play';
         chip.addEventListener('click', () => play(id, chip, true));
@@ -140,6 +147,40 @@
 
     btn.addEventListener('click', () => select(ci));
   });
+
+  // Followed artists (most-liked first) as the last tab, drawn exactly like the IMDb people
+  if ((cfg.artists || []).length) {
+    const btn = el('button', 'plTab');
+    btn.type = 'button';
+    btn.id = 'tab-artists';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-controls', 'panel-artists');
+    btn.append(el('span', null, 'Artists'), el('span', 'plTabCount', String(cfg.artists.length)));
+    tabs.appendChild(btn);
+    const i = tabBtns.push(btn) - 1;
+    btn.addEventListener('click', () => select(i));
+
+    const panel = el('div', 'people plPanel');
+    panel.id = 'panel-artists';
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', btn.id);
+    cfg.artists.forEach((ar) => {
+      const a = el('a', 'person');
+      a.href = 'https://open.spotify.com/artist/' + ar.id;
+      const frame = el('span', 'personFrame');
+      const pic = el('img');
+      pic.src = 'https://i.scdn.co/image/' + ar.photo;
+      pic.alt = ar.name;
+      pic.loading = 'lazy';
+      pic.decoding = 'async';
+      frame.appendChild(pic);
+      const name = el('span', 'personName', ar.name);
+      if (/[ıİğĞşŞ]/.test(ar.name)) name.lang = 'tr';
+      a.append(frame, name);
+      panel.appendChild(a);
+    });
+    panels.appendChild(panel);
+  }
 
   function select(i) {
     tabBtns.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
@@ -202,13 +243,13 @@
     lists.appendChild(a);
   });
 
-  // Titles / People / Lists as tabs, same look as the playlist tabs; empty ones are skipped
+  // Titles / Lists / Artists as tabs, same look as the playlist tabs; empty ones are skipped
   const imdbTabs = $('imdbTabs');
-  const imdbPanels = [favs, people, lists].filter((p) => p.children.length);
+  const imdbPanels = [favs, lists, people].filter((p) => p.children.length);
   // Stack the panels in one box so switching tabs doesn't change the section's height
   const imdbStack = el('div', 'tabStack');
   favs.before(imdbStack);
-  imdbStack.append(favs, people, lists);
+  imdbStack.append(favs, lists, people);
   const imdbBtns = imdbPanels.map((panel) => {
     const b = el('button', 'plTab');
     b.type = 'button';
@@ -221,7 +262,7 @@
     imdbTabs.appendChild(b);
     return b;
   });
-  [favs, people, lists].forEach((p) => (p.hidden = !imdbPanels.includes(p)));
+  [favs, lists, people].forEach((p) => (p.hidden = !imdbPanels.includes(p)));
   const showImdb = (i) => {
     imdbBtns.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
     imdbPanels.forEach((p, j) => setOff(p, i !== j));
@@ -230,6 +271,9 @@
   arrowKeys(imdbTabs, imdbBtns, showImdb);
   imdbTabs.hidden = !imdbBtns.length;
   if (imdbBtns.length) showImdb(0);
+
+  // The Music tabs take the Film & TV tabs' height, so both Artists grids line up the same
+  new ResizeObserver(() => (panels.style.minHeight = imdbStack.offsetHeight + 'px')).observe(imdbStack);
 
   // ── Pinterest boards: same cards as the IMDb lists ──
   const boards = $('boards');

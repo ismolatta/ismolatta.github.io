@@ -22,6 +22,32 @@ window.SITE_CONFIG = {
   // Player ilk açıldığında çalınacak liste (playlists.js'teki id).
   firstPlaylist: '6Sumz33nIhv0j72U7fGDIz', // 😎 Car
 
+  // Takip edilen sanatçılardan en çok beğenilen şarkısı olan ilk 20 (2026-11-29'da Liked Songs'tan sayıldı;
+  // 99 takip, 5,008 beğeni). liked = o sanatçının yer aldığı beğenilen şarkı sayısı (featuring dahil).
+  // photo: i.scdn.co/image/<photo> (open.spotify.com/oembed?url=<sanatçı linki> → thumbnail_url).
+  artists: [
+    { id: '7dGJo4pcD2V6oG8kP0tJRR', name: 'Eminem', liked: 51, photo: 'ab67616100005174a00b11c129b27a88fc72f36b' },
+    { id: '2yMN0IP20GOaN6q0p0zL5k', name: 'Tarkan', liked: 47, photo: 'ab676161000051749c5050e9882dd7513b83d250' },
+    { id: '0YC192cP3KPCRWx8zr8MfZ', name: 'Hans Zimmer', liked: 44, photo: 'ab67616100005174371632043a8c12bb7eeeaf9d' },
+    { id: '5pKCCKE2ajJHZ9KAiaK11H', name: 'Rihanna', liked: 42, photo: 'ab67616100005174cb565a8e684e3be458d329ac' },
+    { id: '1KXTegXtnCPKXjRaX1llcD', name: 'Sagopa Kajmer', liked: 41, photo: 'ab676161000051746eb76d24f4d5055fbf2642c3' },
+    { id: '79D4dipwR6scV8AN3dm7gW', name: 'Seth MacFarlane', liked: 38, photo: 'ab6761610000517428c2dea644b78257ccfb4520' },
+    { id: '3eVuump9qyK0YCQQo4mKbc', name: 'Barış Manço', liked: 37, photo: 'ab676161000051749ba87ad4475b7f4e31309962' },
+    { id: '0EmeFodog0BfCgMzAIvKQp', name: 'Shakira', liked: 37, photo: 'ab6761610000517417f15f351cba70561ad8bcac' },
+    { id: '64M6ah0SkkRsnPGtGiRAbb', name: 'Bebe Rexha', liked: 35, photo: 'ab676161000051747623b3d99b9adc3200b834de' },
+    { id: '06HL4z0CvFAxyc27GXpf02', name: 'Taylor Swift', liked: 35, photo: 'ab6761610000517412184bdd29403de54cb9d9c7' },
+    { id: '1Cs0zKBU1kc0i8ypK3B9ai', name: 'David Guetta', liked: 33, photo: 'ab67616100005174f150017ca69c8793503c2d4f' },
+    { id: '26dSoYclwsYLMAKD3tpOr4', name: 'Britney Spears', liked: 31, photo: 'ab67616100005174a82576e3d9f02b310e15a262' },
+    { id: '1Xyo4u8uXC1ZmMpatF05PJ', name: 'The Weeknd', liked: 31, photo: 'ab67616100005174c1719ac9e6a75c1c25835018' },
+    { id: '6jJ0s89eD6GaHleKKya26X', name: 'Katy Perry', liked: 30, photo: 'ab67616100005174cd50e745cf782f905769f482' },
+    { id: '1l7ZsJRRS8wlW3WfJfPfNS', name: 'Christina Aguilera', liked: 28, photo: 'ab676161000051744a69ef1c3d566709985ce452' },
+    { id: '4kLvhMAuCloLxoP1aVM7Lr', name: 'Michael Giacchino', liked: 28, photo: 'ab676161000051749945209ac13720afd7eea2e3' },
+    { id: '0C8ZW7ezQVs4URX5aX7Kqx', name: 'Selena Gomez', liked: 28, photo: 'ab67616100005174815e520e3ce7fe210046ba66' },
+    { id: '2w9zwq3AktTeYYMuhMjju8', name: 'INNA', liked: 26, photo: 'ab67616100005174571bd5587850d252e8fc892d' },
+    { id: '40KlwpvpKEQtZTJgbml8lT', name: 'Teoman', liked: 26, photo: 'ab6761610000517429dd9e6f9584afd24a3c05be' },
+    { id: '0p4nmQO2msCgU4IF37Wi3j', name: 'Avril Lavigne', liked: 25, photo: 'ab67616100005174cea575e8c9519d4367984256' },
+  ],
+
   // IMDb → Favorite titles, profildeki sırayla.
   favorites: [
     { id: 'tt1375666', title: 'Inception', years: '2010', type: 'Film', poster: 'MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@' },
