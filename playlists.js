@@ -64,7 +64,7 @@ window.PLAYLISTS = [
         ],
       },
       {
-        title: 'Türkçe',
+        title: 'Turkish',
         items: [
           ['2xL0pDmY9EX7YHkpOtNMbt', '😎 Araba', 'ab67706c0000da84c49e2422bcbf1c54990041bd'],
           ['7mXUVPlO2HQApXkXx87cyj', '💍 Düğün', 'ab67706c0000da84a424d10ca1ebf603a158d821'],
@@ -80,6 +80,7 @@ window.PLAYLISTS = [
     key: 'decades',
     label: 'Decade Playlists',
     short: 'Decades', // telefonda sekmede bu görünür
+    titled: true, // kapaklarda listenin adı yazılı: altına ayrıca yazılmaz
     groups: [
       {
         title: '🚀 2020s',
@@ -230,9 +231,10 @@ window.PLAYLISTS = [
     key: 'turkce',
     label: 'Turkish Playlists',
     short: 'Turkish', // telefonda sekmede bu görünür
+    titled: true, // kapaklarda listenin adı yazılı: altına ayrıca yazılmaz
     groups: [
       {
-        title: '🚀 2020’ler',
+        title: '🚀 2020s',
         items: [
           ['3xKfqMCLfvoRYP5Lj7oTc5', 'Pop', 'ab67706c0000da847b8801d70156d4f614feafb8'],
           ['0Qb6XuSKVtFrHUpN7ruIll', 'Pop Cover', 'ab67706c0000da8468bec007d0e839ffe7f91a3a'],
@@ -248,7 +250,7 @@ window.PLAYLISTS = [
         ],
       },
       {
-        title: '📱 2010’lar',
+        title: '📱 2010s',
         items: [
           ['7G04qI80Dol6T9eRd277rt', 'Pop', 'ab67706c0000da8438dc3728637a1cfbda0c39a2'],
           ['0DxRuILTIyxFRFOlHI0Y9Z', 'Pop Cover', 'ab67706c0000da84fd47d71412de4fd2c58a0432'],
@@ -267,7 +269,7 @@ window.PLAYLISTS = [
         ],
       },
       {
-        title: '💿 2000’ler',
+        title: '💿 2000s',
         items: [
           ['11YBNspTrWqqrIJjOzfnOJ', 'Pop', 'ab67706c0000da84e0bf83d9b02018d792b2e45b'],
           ['0KM1orAohau7kmTwGjcMY4', 'Pop Cover', 'ab67706c0000da84f00439d8769a2e55df5a0912'],
@@ -287,7 +289,7 @@ window.PLAYLISTS = [
         ],
       },
       {
-        title: '📼 90’lar',
+        title: '📼 90s',
         items: [
           ['3OrckbROinLk2ROwUal9VD', 'Pop', 'ab67706c0000da848ae9b7246bea271990c203e9'],
           ['63QeFzAuei9b5hQLUfxha3', 'Pop Cover', 'ab67706c0000da8438737dcf8f995de1e41298d3'],
@@ -301,7 +303,7 @@ window.PLAYLISTS = [
         ],
       },
       {
-        title: '🕹️ 80’ler',
+        title: '🕹️ 80s',
         items: [
           ['4ap1XUKSrqS5D1bNSIOwJ1', 'Pop', 'ab67706c0000da84c086d23e85ef98db05394332'],
           ['1wcfGDJJ3TSGO59oaqFDMb', 'Slow Pop', 'ab67706c0000da849d9b9645a6da1c6ce534c926'],
@@ -311,7 +313,7 @@ window.PLAYLISTS = [
         ],
       },
       {
-        title: '🪩 70’ler',
+        title: '🪩 70s',
         items: [
           ['5YueSTCk7c7TEelV0Mni2d', 'Pop', 'ab67706c0000da84604157c2178ff025ae550726'],
           ['2HcvlXelrv4zppHEbl6wJ1', 'Slow Pop', 'ab67706c0000da84716152f2bf392cee7ebf43a2'],
@@ -321,7 +323,7 @@ window.PLAYLISTS = [
         ],
       },
       {
-        title: '☮️ 60’lar',
+        title: '☮️ 60s',
         items: [['5LTQeeC5MNijeBHId1bXGb', 'Türk Sanat Müziği', 'ab67706c0000da8426003dc22defa64438997bbb']],
       },
     ],

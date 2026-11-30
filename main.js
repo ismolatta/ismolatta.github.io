@@ -85,7 +85,7 @@
     tabs.appendChild(btn);
     tabBtns.push(btn);
 
-    const panel = el('div', 'plPanel');
+    const panel = el('div', cat.titled ? 'plPanel titled' : 'plPanel'); // titled: the covers carry the name
     panel.id = 'panel-' + cat.key;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', btn.id);
@@ -121,7 +121,7 @@
         art.alt = '';
         art.loading = 'lazy';
         art.decoding = 'async';
-        chip.append(art, el('span', 'plCoverName', name));
+        chip.append(art, el('span', 'plCoverName', name.replace(/^[^\p{L}\p{N}]+\s+/u, ''))); // the cover shows the mood: caption drops the emoji
         chip.setAttribute('aria-pressed', 'false');
         chip.title = (cat.key === 'mixes' ? name : g.title + ' · ' + name) + ' — play';
         chip.addEventListener('click', () => play(id, chip, true));
@@ -185,6 +185,8 @@
   function select(i) {
     tabBtns.forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
     [...panels.children].forEach((p, j) => setOff(p, i !== j));
+    // Artists link out to Spotify, so on wide screens they take the player's place (it keeps playing)
+    panels.parentElement.classList.toggle('noPlayer', panels.children[i].id === 'panel-artists');
   }
   arrowKeys(tabs, tabBtns, select);
 
@@ -273,7 +275,7 @@
   if (imdbBtns.length) showImdb(0);
 
   // The Music tabs take the Film & TV tabs' height, so both Artists grids line up the same
-  new ResizeObserver(() => (panels.style.minHeight = imdbStack.offsetHeight + 'px')).observe(imdbStack);
+  new ResizeObserver(() => (panels.style.minHeight = imdbStack.getBoundingClientRect().height + 'px')).observe(imdbStack);
 
   // ── Pinterest boards: same cards as the IMDb lists ──
   const boards = $('boards');
