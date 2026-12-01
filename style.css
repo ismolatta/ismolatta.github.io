@@ -291,6 +291,10 @@ a.duoPerson:hover, a.duoPerson:focus-visible { border-color: var(--accent); colo
   .imdbLists .listTitle { font-size: 1.3rem; }
   .imdbLists .listMeta { font-size: 0.95rem; }
 }
+/* IMDb lists tab: 10 lists, 2 columns × 5 rows, stretched to exactly the Titles/Artists height */
+.imdbLists.imdbPanel { align-self: stretch; grid-auto-rows: 1fr; gap: 0.5rem; --stackH: 68px; }
+.imdbLists.imdbPanel .imdbList { gap: 1rem; padding: 0.4rem 1rem 0.4rem 0.6rem; }
+.imdbLists.imdbPanel .listTitle { font-size: 1.15rem; }
 .imdbList {
   display: flex; align-items: center; gap: 0.8rem;
   padding: 0.5rem 0.9rem 0.5rem 0.6rem; border-radius: 10px;
@@ -472,21 +476,34 @@ a.duoPerson:hover, a.duoPerson:focus-visible { border-color: var(--accent); colo
   .stats { grid-template-columns: 1fr 1fr; }
   .tiles { grid-template-columns: 1fr; }
   .followLabel { margin-left: 0; width: 100%; }
-  /* Posters: two swipeable rows on phones, films on top and TV below (like desktop) */
+  /* Titles on phones: no sideways scrolling; 2 × 5 cards like the Lists tab (films left, TV right),
+     stretched to the tab's height so there is no empty space under them */
   .posters {
-    grid-template-columns: none; grid-template-rows: auto auto;
-    grid-auto-flow: column dense; grid-auto-columns: 38%;
-    overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 0 0.4rem;
-    scrollbar-width: none;
+    align-self: stretch; padding: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; grid-auto-flow: row dense; gap: 0.45rem;
   }
-  .posters::-webkit-scrollbar { display: none; }
-  .poster { scroll-snap-align: start; grid-row: 1; }
-  .poster[data-type="TV"] { grid-row: 2; }
+  .poster {
+    grid-column: 1; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr 1fr;
+    align-items: center; column-gap: 0.55rem; row-gap: 0.15rem; padding: 0.35rem 0.45rem 0.35rem 0.4rem;
+    border: 1px solid var(--line); border-radius: 10px; background: rgba(7, 14, 26, 0.45);
+  }
+  .poster[data-type="TV"] { grid-column: 2; }
+  .posterFrame { grid-row: 1 / 3; height: 72px; margin: 0; border-radius: 5px; }
+  .posterType { top: 2px; left: 2px; padding: 0.1rem 0.2rem; border-radius: 3px; font-size: 0.5rem; letter-spacing: 0.02em; }
+  .posterTitle { align-self: end; font-size: 0.85rem; line-height: 1.1; overflow-wrap: normal; }
+  .posterMeta { align-self: start; font-size: 0.75rem; }
+  .poster:hover, .poster:focus-visible { border-color: var(--accent); }
+  .poster:hover .posterFrame, .poster:focus-visible .posterFrame { transform: none; box-shadow: none; }
   /* People: a plain grid on phones too, no sideways scrolling */
   .people { grid-template-columns: repeat(4, 1fr); gap: 0.6rem 0.5rem; --personSize: 88%; }
   .personName { font-size: 0.85rem; }
   .imdbLists { grid-template-columns: 1fr; }
   .imdbList[data-lang="tr"] { order: 1; } /* Turkish lists go to the bottom on phones */
+  /* Phones: lists stay 2 × 5 with small cards so all 10 fit the tab without growing it */
+  .imdbLists.imdbPanel { grid-template-columns: 1fr 1fr; gap: 0.45rem; --stackH: 56px; }
+  .imdbLists.imdbPanel .imdbList { gap: 0.5rem; padding: 0.35rem 0.45rem 0.35rem 0.4rem; }
+  .imdbLists.imdbPanel .listTitle { font-size: 0.8rem; letter-spacing: 0.01em; }
+  .imdbLists.imdbPanel .listArrow { display: none; }
   .plSubTab { padding: 0.4rem 0.55rem; font-size: 0.88rem; }
   .plTabs { gap: 0.1rem; }
   .plTab { padding: 0.55rem 0.4rem; font-size: 0.9rem; gap: 0.3rem; letter-spacing: 0.03em; }
@@ -506,6 +523,9 @@ a.duoPerson:hover, a.duoPerson:focus-visible { border-color: var(--accent); colo
   .plTabShort { display: inline; }
 }
 @media (max-width: 380px) {
+  .posterTitle { font-size: 0.72rem; }
+  .posterFrame { height: 60px; }
+  .poster { column-gap: 0.4rem; padding-inline: 0.35rem; }
   .plTab { padding: 0.5rem 0.3rem; font-size: 0.82rem; gap: 0.2rem; letter-spacing: 0.02em; }
 }
 @media (min-width: 601px) and (max-width: 820px) {
@@ -514,6 +534,9 @@ a.duoPerson:hover, a.duoPerson:focus-visible { border-color: var(--accent); colo
   .imdbLists { gap: 0.6rem; --stackH: 96px; }
   .imdbLists .imdbList { gap: 1rem; }
   .imdbLists .listTitle { font-size: 1.15rem; }
+  .imdbLists.imdbPanel { gap: 0.45rem; --stackH: 54px; }
+  .imdbLists.imdbPanel .imdbList { gap: 0.8rem; padding: 0.35rem 0.8rem 0.35rem 0.5rem; }
+  .imdbLists.imdbPanel .listTitle { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tile, .posterFrame, .personFrame, .step, .plCover img { transition: none; }

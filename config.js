@@ -1,5 +1,5 @@
 // Sayfanın değişen bilgileri burada. Spotify listeleri ayrı dosyada: playlists.js
-// IMDb verisi 2026-11-20'de profilden okundu; IMDb'de değişirse burayı güncelle.
+// IMDb verisi 2026-11-20'de profilden okundu (listeler 2026-12-01'de); IMDb'de değişirse burayı güncelle.
 // poster / covers: m.media-amazon.com/images/M/<id>._V1_… resminin <id> kısmı.
 window.SITE_CONFIG = {
   imdb: 'https://www.imdb.com/user/p.glvdjq2lhknwihwqka3c6ugyl4/',
@@ -93,24 +93,40 @@ window.SITE_CONFIG = {
       covers: ['MV5BOWNjYWM3NWItOGE0ZS00MWRjLThiZWEtYjc4ZmNmMmU5ZTVmXkEyXkFqcGc@', 'MV5BYzc1NWUwMDgtNGZlMS00ZmYzLWIzMzktNmMxMmY1MTUzNWExXkEyXkFqcGc@', 'MV5BZTk5ODY0MmQtMzA3Ni00NGY1LThiYzItZThiNjFiNDM4MTM3XkEyXkFqcGc@'],
     },
     {
-      id: 'ls548413366', title: 'Yılın En İyi Filmi', lang: 'tr',
-      covers: ['MV5BM2I2NmQ1ZTItZGY1Ny00N2I0LThmYmItOTYyNTdmYzQ2NTA2XkEyXkFqcGc@', 'MV5BNTExMzUyZjctZDViNS00NzA3LWJiNTctNzE1ZWJiYmZjNmM4XkEyXkFqcGc@', 'MV5BZmM4NzZiMzctM2M3OS00MWNhLWFiYzQtODRjMTEzYWVmMTc4XkEyXkFqcGc@'],
-    },
-    {
       id: 'ls548427357', title: 'Best Music Video of the Year',
-      covers: ['MV5BODA5ZjY2NzctOWQ1MS00YjhkLTkwOTItNjcxNjVkNjFkN2MwXkEyXkFqcGc@', 'MV5BNTI2NTE3NjktODhiNi00ZDlhLTliM2UtMDY2NTNmNTliNjhkXkEyXkFqcGc@', 'MV5BYzU3ZTFkZDctYmNlNi00ZjMxLTgwNGItYTI1YjdmOWJiNTQzXkEyXkFqcGc@'],
+      covers: ['MV5BNjBjNmU3OTItZDdjYy00NzlmLWE5NDEtMzJlMjBjZTIwNDNhXkEyXkFqcGc@', 'MV5BODA5ZjY2NzctOWQ1MS00YjhkLTkwOTItNjcxNjVkNjFkN2MwXkEyXkFqcGc@', 'MV5BNTI2NTE3NjktODhiNi00ZDlhLTliM2UtMDY2NTNmNTliNjhkXkEyXkFqcGc@'],
     },
     {
-      id: 'ls548424940', title: 'Yılın En İyi Müzik Videosu', lang: 'tr',
-      covers: ['MV5BNTdhMDRlMTctNzc4MC00OTMxLWI5YWEtM2I4OGVmYjE5ZGVlXkEyXkFqcGc@', 'MV5BYWU0ZWEwZDgtZjBmMC00YjY1LThiZjgtM2U2ZTNhMWViNjdhXkEyXkFqcGc@', 'MV5BYTQxNmEwYjgtZjI5Mi00MDNiLThmNWQtNDkxYTBiZGRiYmQ3XkEyXkFqcGc@'],
-    },
-    {
-      id: 'ls4114976423', title: 'Batman Movies From Best to Worst',
+      id: 'ls4114976423', title: 'Best Batman Movies',
       covers: ['MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@', 'MV5BMzA2NDQzZDEtNDU5Ni00YTlkLTg2OWEtYmQwM2Y1YTBjMjFjXkEyXkFqcGc@', 'MV5BMTk4ODQzNDY3Ml5BMl5BanBnXkFtZTcwODA0NTM4Nw@@'],
     },
     {
-      id: 'ls4114287130', title: 'MCU Movies From Best to Worst',
+      id: 'ls4114287130', title: 'Best MCU Movies',
       covers: ['MV5BMjMxNjY2MDU1OV5BMl5BanBnXkFtZTgwNzY1MTUwNTM@', 'MV5BZTk5ODY0MmQtMzA3Ni00NGY1LThiYzItZThiNjFiNDM4MTM3XkEyXkFqcGc@', 'MV5BMTczNTI2ODUwOF5BMl5BanBnXkFtZTcwMTU0NTIzMw@@'],
+    },
+    {
+      id: 'ls4119703238', title: 'Best Superheros',
+      covers: ['MV5BMTkxMzk4MjQ4MF5BMl5BanBnXkFtZTcwMzExODQxOA@@', 'MV5BNzg1MTUyNDYxOF5BMl5BanBnXkFtZTgwNTQ4MTE2MjE@', 'MV5BNWFmNmI2NmYtNDUyYi00MDZhLTk0ZmEtODY0MmM5NGQxMWEwXkEyXkFqcGc@'],
+    },
+    {
+      id: 'ls4119773824', title: 'Best Villains',
+      covers: ['MV5BMTI2NTY0NzA4MF5BMl5BanBnXkFtZTYwMjE1MDE0', 'MV5BMTQ1MzYyMjQ0Nl5BMl5BanBnXkFtZTcwMTA0ODkyMg@@', 'MV5BYTU0NjUyMjktNTBkNS00ZWFjLTgyZmUtZjVhMmU1YTVkOTM2XkEyXkFqcGc@'],
+    },
+    {
+      id: 'ls4119752354', title: 'Best Animated Movies',
+      covers: ['MV5BODI4NzMyNjE0MF5BMl5BanBnXkFtZTgwMTcwNzI0MzE@', 'MV5BYjk4OGFmZmYtYWE4NC00MzM4LTkwZTItODdhMjk3NTZjMmI5XkEyXkFqcGc@', 'MV5BMTY3NjY0MTQ0Nl5BMl5BanBnXkFtZTcwMzQ2MTc0Mw@@'],
+    },
+    {
+      id: 'ls4119700268', title: 'Best Revenge Movies',
+      covers: ['MV5BZDEwOTRjNjgtOGY0MC00NGYxLWFmYmQtNjc1ZjVhMTc0OWUxXkEyXkFqcGc@', 'MV5BMTk0MDQ3MzAzOV5BMl5BanBnXkFtZTgwNzU1NzE3MjE@', 'MV5BZmMyYzJlZmYtY2I3NC00NjAyLTkyZWItZjdjZDI1YTYyYTEwXkEyXkFqcGc@'],
+    },
+    {
+      id: 'ls4119760744', title: 'Best Space Movies',
+      covers: ['MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@', 'MV5BM2ZmNjQ2MzAtNDlhNi00MmQyLWJhZDMtNmJiMjFlOWY4MzcxXkEyXkFqcGc@', 'MV5BNWE5MGI3MDctMmU5Ni00YzI2LWEzMTQtZGIyZDA5MzQzNDBhXkEyXkFqcGc@'],
+    },
+    {
+      id: 'ls4119760745', title: 'Best Time Travel Movies',
+      covers: ['MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@', 'MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@', 'MV5BMDQwNDY0M2MtOGFmNy00ZjI5LTkzN2ItMzg5M2IwZTZjY2MyXkEyXkFqcGc@'],
     },
   ],
 };
