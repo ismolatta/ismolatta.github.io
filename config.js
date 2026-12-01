@@ -10,9 +10,10 @@ window.SITE_CONFIG = {
   // Pinterest profil linki (boşsa Design'daki buton gizlenir).
   pinterest: 'https://tr.pinterest.com/macrotus/_profile/',
 
-  // Pinterest panoları (2026-11-21'de profilden okundu). slug = pinterest.com/macrotus/<slug>/
+  // Pinterest panoları (2026-12-01'de profilden okundu). slug = pinterest.com/macrotus/<slug>/
   // covers = panonun ilk pinlerinin resmi: i.pinimg.com/<boyut>/<buradaki kısım>
   boards: [
+    { slug: 'best-arsenal-jerseys', title: 'Best Arsenal Jerseys', pins: 5, covers: ['2b/be/fe/2bbefe2d02e6ec21628f6e6f44e1ee5e.jpg', '90/46/e7/9046e746bfd1d2d602ca09a2c59b5f72.jpg', '33/68/66/336866b883c5ad720606b6e5689567db.jpg'] },
     { slug: 'best-barcelona-jerseys', title: 'Best Barcelona Jerseys', pins: 5, covers: ['93/18/c9/9318c913f22de3ac6af50506ad99b001.jpg', '62/92/eb/6292eb9b277d309765ae5b5f48078779.jpg', 'fa/08/01/fa080181889dd0fc80efcee9fe44d64b.jpg'] },
   ],
 
